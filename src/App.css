@@ -1,0 +1,8 @@
+/* App-specific styles - most styles are in index.css */
+
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-primary);
+}

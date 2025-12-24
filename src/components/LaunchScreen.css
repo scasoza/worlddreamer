@@ -1,0 +1,207 @@
+.launch-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 2rem;
+}
+
+.launch-content {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.launch-title {
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.launch-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.launch-first-time {
+  margin-top: 3rem;
+}
+
+.begin-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color var(--transition-normal);
+}
+
+.begin-button:hover {
+  color: var(--text-primary);
+}
+
+.begin-circle {
+  width: 80px;
+  height: 80px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+}
+
+.begin-circle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.begin-text {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+}
+
+/* Worlds Grid */
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.world-card {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  border: 1px solid var(--border);
+}
+
+.world-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.world-card-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--world-color) 0%,
+    var(--bg-secondary) 100%
+  );
+  opacity: 0.3;
+}
+
+.world-card-content {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    transparent 60%
+  );
+}
+
+.world-name {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.world-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.world-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  margin-top: 0.25rem;
+}
+
+.world-delete {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.world-card:hover .world-delete {
+  opacity: 1;
+}
+
+.world-delete:hover {
+  background: rgba(255, 0, 0, 0.5);
+  color: white;
+}
+
+/* New World Card */
+.new-world-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--glass);
+  border: 2px dashed var(--border);
+  color: var(--text-secondary);
+}
+
+.new-world-card:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.new-world-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* Settings Button */
+.settings-button {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .launch-title {
+    font-size: 2.5rem;
+  }
+
+  .worlds-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
